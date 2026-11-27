@@ -18,7 +18,7 @@
     <img src="https://img.shields.io/badge/License-MIT-green?style=flat-square" alt="License">
     <img src="https://img.shields.io/badge/Platform-Linux%2FmacOS-orange?style=flat-square" alt="Platform">
     <img src="https://img.shields.io/badge/Language-Bash-lightgrey?style=flat-square" alt="Bash">
-    <img src="https://img.shields.io/badge/Version-1.0-informational?style=flat-square" alt="Version">
+    <img src="https://img.shields.io/badge/Version-1.1-informational?style=flat-square" alt="Version">
   </p>
 
 </div>
@@ -67,3 +67,18 @@ chmod +x sadi-middle.sh
 Esta ferramenta foi desenvolvida estritamente para fins educacionais, auditorias de segurança autorizadas (penetration testing) e utilização em ambientes de laboratório controlados.
 
 O autor (Manuel Sadi Kufika) não assume qualquer responsabilidade por quaisquer danos diretos ou indiretos causados pelo uso indevido, exploração não autorizada de sistemas ou incumprimento das leis vigentes. Utilize apenas em alvos para os quais possua consentimento explícito e autorização legal.
+
+---
+
+## Notas da Versão 1.1
+
+Esta versão foca-se exclusivamente em robustez e qualidade de código, sem alterar as funcionalidades originais:
+
+- **Validação de entradas**: alvos, URLs e hashes MD5 são validados antes de serem usados, evitando injeção de flags (ex: um alvo começando com `-`) ou chamadas com valores vazios.
+- **Verificação de dependências**: cada módulo confirma se a ferramenta necessária (`dig`, `nmap`, `curl`, `nc`, etc.) está instalada antes de a invocar, com sugestão de instalação quando falta.
+- **Timeouts em rede**: todas as chamadas `curl` têm `--connect-timeout` e `--max-time`, para o script nunca ficar "pendurado" à espera de um alvo inacessível.
+- **Privilégios**: o scan `nmap -sS -O` tenta usar `sudo` automaticamente se não houver root, e recua para um `-sT` sem deteção de SO se não houver privilégios suficientes, em vez de falhar silenciosamente.
+- **Tratamento de Ctrl+C**: interromper um módulo com Ctrl+C devolve ao menu em vez de fechar o script abruptamente.
+- **Proteção contra EOF**: se a entrada padrão terminar inesperadamente (ex: uso em pipelines/automação), o script termina de forma limpa em vez de entrar num ciclo infinito.
+- **`set -o pipefail`** e citação (`"$var"`) consistente em todas as variáveis, eliminando word-splitting e glob expansion indesejados.
+- Estrutura do código reorganizada em funções por módulo, facilitando manutenção futura.
